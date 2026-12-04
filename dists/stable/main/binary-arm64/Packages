@@ -86,6 +86,21 @@ Homepage: https://github.com/MiguelRodo/repos
 Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
 
 Package: setupmjr
+Version: 0.10.0
+Architecture: arm64
+Maintainer: Miguel Rodo
+Installed-Size: 6720
+Depends: bash, repos
+Filename: pool/main/s/setupmjr_0.10.0_arm64.deb
+Size: 2860166
+MD5sum: dcb455e229d38c3f80d01c17faa5f676
+SHA1: 7b61f8789c17b80dcb8f2087370b82d56ebdda0e
+SHA256: 2117e425a33df01e02a37d6209e16de60b77a5274f0d6e6b748736c00ee0f228
+Priority: optional
+Homepage: https://github.com/MiguelRodo/setupmjr
+Description: Cross-platform setup utility
+
+Package: setupmjr
 Version: 0.9.2
 Architecture: arm64
 Maintainer: Miguel Rodo
