@@ -7,8 +7,6 @@ on:
         description: 'Retention policy: latest | latest-per-minor | latest-per-major'
         required: false
         default: latest-per-major
-  schedule:
-    - cron: '0 3 * * 0'   # weekly on Sunday at 03:00 UTC
 
 jobs:
   prune:
