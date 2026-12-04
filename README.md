@@ -45,6 +45,20 @@ For `pj`, `.github/workflows/import-pj-release.yml` checks the latest `MiguelRod
 
 Other release workflows may publish their generated Debian artifacts directly into this repository using the shared release tooling in `MiguelRodo/actions`.
 
+## Installing a specific version
+
+APT normally selects the newest available version. To list indexed versions and select older releases:
+
+```bash
+sudo apt-get update
+apt-cache policy setupmjr repos
+sudo apt-get install setupmjr=0.9.3 repos=2.7.2
+```
+
+The APT pool retains versions as new packages are published. The **Backfill Debian Release Packages** workflow restores missing `setupmjr` and `repos` packages from their stable GitHub Releases, regenerates the signed indexes and requests a GitHub Pages build. It can be run again when a release has a missing package. A release needs a published `.deb` for the target architecture to be available through APT.
+
+The **Prune APT Repository** workflow runs only when dispatched manually. It removes versions from APT and rewrites the repository history.
+
 ## Available packages
 
 The current repository indexes include these primary packages:
