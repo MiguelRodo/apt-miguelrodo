@@ -132,6 +132,21 @@ Homepage: https://github.com/MiguelRodo/setupmjr
 Description: Cross-platform setup utility
 
 Package: setupmjr
+Version: 0.10.2
+Architecture: arm64
+Maintainer: Miguel Rodo
+Installed-Size: 6720
+Depends: bash, repos
+Filename: pool/main/s/setupmjr_0.10.2_arm64.deb
+Size: 2860258
+MD5sum: e51d061fd01471f114812d9ced488107
+SHA1: 95e0ee92487d2950e83043297fb752bba9acabae
+SHA256: 564b3859143df579317de4d3b3f5308bc6eda6a78e06d4857fe17ba8d5b68e3b
+Priority: optional
+Homepage: https://github.com/MiguelRodo/setupmjr
+Description: Cross-platform setup utility
+
+Package: setupmjr
 Version: 0.9.2
 Architecture: arm64
 Maintainer: Miguel Rodo
