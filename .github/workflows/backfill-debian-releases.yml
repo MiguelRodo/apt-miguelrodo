@@ -1,0 +1,97 @@
+name: Backfill Debian Release Packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: backfill-debian-releases
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout APT repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download missing packages from stable releases
+        id: download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+
+          for package in setupmjr repos; do
+            gh api --paginate "repos/MiguelRodo/$package/releases?per_page=100" |
+              jq -r --arg package "$package" '
+                .[] | select(.draft == false and .prerelease == false) | .assets[]
+                | select(.state == "uploaded")
+                | select(.name | test("^" + $package + "_[A-Za-z0-9.+~:-]+_[a-z0-9-]+\\.deb$"))
+                | [.name, .browser_download_url, (.digest // "")] | @tsv
+              ' > "$RUNNER_TEMP/$package-debs.tsv"
+
+            test -s "$RUNNER_TEMP/$package-debs.tsv"
+            while IFS=$'\t' read -r name url digest; do
+              if [[ -f "pool/main/${package:0:1}/$name" || -f "dist/$name" ]]; then
+                continue
+              fi
+
+              curl --fail --silent --show-error --location --retry 3 "$url" -o "dist/$name"
+              if [[ "$digest" == sha256:* ]]; then
+                printf '%s  %s\n' "${digest#sha256:}" "dist/$name" | sha256sum --check --status
+              fi
+              test "$(dpkg-deb -f "dist/$name" Package)" = "$package"
+              printf 'Downloaded %s\n' "$name"
+            done < "$RUNNER_TEMP/$package-debs.tsv"
+          done
+
+          if compgen -G 'dist/*.deb' > /dev/null; then
+            echo 'missing=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'All released Debian packages are already present.'
+          fi
+
+      - name: Checkout shared APT publisher
+        if: steps.download.outputs.missing == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: MiguelRodo/actions
+          ref: 509750b862eeec82bd7596b81bca13b2bdfbcc3a
+          path: _release-actions
+          persist-credentials: false
+
+      - name: Install APT metadata tools
+        if: steps.download.outputs.missing == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apt-utils dpkg-dev
+
+      - name: Publish packages and sign the APT index
+        if: steps.download.outputs.missing == 'true'
+        shell: bash
+        env:
+          APT_REPO_INPUT: ${{ github.repository }}
+          APT_REPO_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN_INPUT: ${{ github.token }}
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+          APT_SIGNING_KEY_PASSPHRASE: ${{ secrets.APT_SIGNING_KEY_PASSPHRASE }}
+          TAG: Debian release backfill
+        run: |
+          if [[ -z "$APT_SIGNING_KEY" ]]; then
+            echo 'APT_SIGNING_KEY is required to publish signed APT metadata.' >&2
+            exit 1
+          fi
+          bash _release-actions/scripts/publish-apt-repository.sh
+
+      - name: Request a GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
