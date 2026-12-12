@@ -4,6 +4,12 @@ Personal APT repository hosted on GitHub Pages, providing signed Debian packages
 
 The repository uses a Debian-style multi-architecture layout (`pool/` + `dists/`) so `Architecture: all` packages and architecture-specific packages such as `amd64` and `arm64` can coexist in one source.
 
+## Hosting and retention
+
+GitHub Pages serves the root of `main`. The weekly cleanup keeps the newest patch of each minor version for each package and architecture. For example, 0.12.6 and 0.13.0 can coexist. When 0.13.1 arrives, it replaces 0.13.0 at the next cleanup.
+
+Cleanup removes superseded packages from Git history, regenerates signed indexes and force-pushes `main`. Fetch a fresh copy before publishing. Avoid running releases during cleanup, scheduled for Sunday at 03:00 UTC. The hourly pj import skips packages already present with identical bytes and an index entry.
+
 ## Add the repository
 
 ```bash

@@ -17,6 +17,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: apt-maintenance
+  cancel-in-progress: false
+
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -32,6 +36,7 @@ jobs:
           persist-credentials: false
 
       - name: Download released pj Debian package
+        id: package
         env:
           REQUESTED_VERSION: ${{ inputs.version }}
         run: |
@@ -44,14 +49,22 @@ jobs:
           curl -fL \
             "https://github.com/MiguelRodo/pj/releases/download/v${version}/pj_${version}_all.deb" \
             -o "dist/pj_${version}_all.deb"
+          file="pj_${version}_all.deb"
+          if cmp -s "dist/$file" "pool/main/p/$file" &&
+             grep -Fxq "Filename: pool/main/p/$file" dists/stable/main/binary-all/Packages; then
+            echo "pj $version is already published."
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "PJ_VERSION=$version" >> "$GITHUB_ENV"
 
       - name: Install APT metadata tools
+        if: steps.package.outputs.unchanged != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y apt-utils dpkg-dev
 
       - name: Publish package into this APT repository
+        if: steps.package.outputs.unchanged != 'true'
         env:
           APT_REPO_INPUT: MiguelRodo/apt-miguelrodo
           APT_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
