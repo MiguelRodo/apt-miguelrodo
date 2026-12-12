@@ -84,6 +84,22 @@ Description: Multi-repository management tool
  Designed for any multi-repository workflow and project structure.
 
 Package: repos
+Version: 2.10.0
+Architecture: amd64
+Maintainer: Miguel Rodo
+Installed-Size: 3596
+Depends: git
+Recommends: gh
+Filename: pool/main/r/repos_2.10.0_amd64.deb
+Size: 1604540
+MD5sum: ed74e65a8bb157c0189329138a76c729
+SHA1: 93591382f4f6a32815f6416c017a7d464c6e9f91
+SHA256: a189f16548b4788b917b650ee3a0eabddfbba428ceb9a85f1ed114566a5ad2cd
+Priority: optional
+Homepage: https://github.com/MiguelRodo/repos
+Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
+
+Package: repos
 Version: 2.7.1
 Architecture: amd64
 Maintainer: Miguel Rodo
