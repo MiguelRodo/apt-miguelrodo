@@ -1,34 +1,4 @@
 Package: pj
-Version: 0.1.4
-Architecture: all
-Maintainer: Miguel Rodo
-Installed-Size: 53
-Depends: bash, git
-Filename: pool/main/p/pj_0.1.4_all.deb
-Size: 15744
-MD5sum: 8f8c1a418056ca1d3e20e0a681cffc1a
-SHA1: 6164a1648f0e89dee30424ab08af807d27415fcc
-SHA256: e9a9b810fa2b22da9d4d9df0f075d098da7c7162209bdd676360588f4d6c9488
-Priority: optional
-Homepage: https://github.com/MiguelRodo/pj
-Description: Local operator launcher and managed-project maintenance tooling
-
-Package: pj
-Version: 0.1.5
-Architecture: all
-Maintainer: Miguel Rodo
-Installed-Size: 59
-Depends: bash, git
-Filename: pool/main/p/pj_0.1.5_all.deb
-Size: 17560
-MD5sum: d92e07f56cd45ba07ca290ee37b8c28f
-SHA1: 0cb370f89eb0e8da9988bbb3babed7f8a6a5b37d
-SHA256: c9d638f8f89e30fc465739624acc4707a9ee3f907ec57f0fca3e92abe60b81fa
-Priority: optional
-Homepage: https://github.com/MiguelRodo/pj
-Description: Local operator launcher and managed-project maintenance tooling
-
-Package: pj
 Version: 0.1.6
 Architecture: all
 Maintainer: Miguel Rodo
@@ -100,22 +70,6 @@ Homepage: https://github.com/MiguelRodo/repos
 Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
 
 Package: repos
-Version: 2.7.1
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 2624
-Depends: git
-Recommends: gh
-Filename: pool/main/r/repos_2.7.1_arm64.deb
-Size: 1100950
-MD5sum: fa63a34c4441bdbb10db7bd92ca5aff0
-SHA1: 0e5c0e4bfcf35ad7606323868a0d4e826cb21356
-SHA256: c2a132f108b982f2e4585fd009773e71ea17363f0d3f68c57f695426954de363
-Priority: optional
-Homepage: https://github.com/MiguelRodo/repos
-Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
-
-Package: repos
 Version: 2.7.2
 Architecture: arm64
 Maintainer: Miguel Rodo
@@ -164,36 +118,6 @@ Homepage: https://github.com/MiguelRodo/repos
 Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
 
 Package: setupmjr
-Version: 0.10.0
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.10.0_arm64.deb
-Size: 2860166
-MD5sum: dcb455e229d38c3f80d01c17faa5f676
-SHA1: 7b61f8789c17b80dcb8f2087370b82d56ebdda0e
-SHA256: 2117e425a33df01e02a37d6209e16de60b77a5274f0d6e6b748736c00ee0f228
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.10.1
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.10.1_arm64.deb
-Size: 2860396
-MD5sum: 38f3602dd45b98f289d12dabfae26dda
-SHA1: 82171baa4930eeba7becb03b34831cf281ce834f
-SHA256: 478ae7d6b5fb59b9f731112e6b6220509c7ce7acbead68435127d47a65d4be06
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
 Version: 0.10.2
 Architecture: arm64
 Maintainer: Miguel Rodo
@@ -224,96 +148,6 @@ Homepage: https://github.com/MiguelRodo/setupmjr
 Description: Cross-platform setup utility
 
 Package: setupmjr
-Version: 0.12.0
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.0_arm64.deb
-Size: 2877974
-MD5sum: 3d814b556ec578a197299f4254ec72e2
-SHA1: 858ecf5a3a47d0ad374417c32d819e6ebc00d9a4
-SHA256: da2e7268bcef5856f705b53ec781386f044fcb1f052b6675c34d957420765ee1
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.12.1
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.1_arm64.deb
-Size: 2877972
-MD5sum: 4369df4f6281c385245ffbbb0fe10508
-SHA1: 0c5238c6b750acfbfc9ad12dcad5807c2ac485b6
-SHA256: 68c18588be3da833fe28cd89c9852b6cde32e66e9d40d459d318162c0ecb06ae
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.12.2
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.2_arm64.deb
-Size: 2877974
-MD5sum: 3fa1b5a0a4b1de8cb185826c3cf57b79
-SHA1: 29715055ecb0aea6a7759c1c8791ecc06bc3a31b
-SHA256: 56ff100fe8f5d665504e918254033e6978d1696b4fe1c4d58acb625966a67a6e
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.12.3
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.3_arm64.deb
-Size: 2881846
-MD5sum: 437b2f7ae845f0cfdf3b07325d410063
-SHA1: e7e7bad974df66657344836613dd5d0738251339
-SHA256: bd83b2b8144a69bb13dd692d8bb3de6bca9b9a5d9ddc6aa7e7bb3f716fc4d081
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.12.4
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6784
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.4_arm64.deb
-Size: 2885828
-MD5sum: 08722ee3b2c3ce9fabe222f8fa475ad0
-SHA1: ff653d131d365c00d34207c1c1aecdca32dc03f9
-SHA256: 37cba1f7d3d05bddf8d07774d5b61aafb4464aa6d68fde6f2d8dcdb23ccae257
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.12.5
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6784
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.12.5_arm64.deb
-Size: 2885846
-MD5sum: 1feda20ae995850091d4f8d153498986
-SHA1: 70c84e4e81629cea8259a39ef678dc4f2157dc39
-SHA256: e34f0e582c3bebdc25dba110632e875ffd9ee5db78b46e40d54270c826c67c78
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
 Version: 0.12.6
 Architecture: arm64
 Maintainer: Miguel Rodo
@@ -339,21 +173,6 @@ Size: 2938272
 MD5sum: e1de8ede9c8c373248b2ab747dbf5e35
 SHA1: 664e5da0028f00d4aed8e68959b3834634c6bbbe
 SHA256: 99589bb031e2c245eff59a8a47b99b987eb493275e66962962bb8a1c3dbde508
-Priority: optional
-Homepage: https://github.com/MiguelRodo/setupmjr
-Description: Cross-platform setup utility
-
-Package: setupmjr
-Version: 0.9.2
-Architecture: arm64
-Maintainer: Miguel Rodo
-Installed-Size: 6720
-Depends: bash, repos
-Filename: pool/main/s/setupmjr_0.9.2_arm64.deb
-Size: 2856032
-MD5sum: 53cef1b31ae38b697022e2b4b9c7ef0c
-SHA1: 3379b45bdf707c1167d944104060ee11ce927af2
-SHA256: 7bc41e89bc1b9c0e0ea965631e6a7e63ba6ab4ec6e29c0e0040ba58f01fdca69
 Priority: optional
 Homepage: https://github.com/MiguelRodo/setupmjr
 Description: Cross-platform setup utility
