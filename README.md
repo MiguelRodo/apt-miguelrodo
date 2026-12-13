@@ -83,13 +83,23 @@ change blocks recovery until the original bytes are verified again. A
 release-only checksum cannot establish APT publication. Competing published
 checksums for the same filename block automatic recovery even after refresh.
 
-The current v3.0.0 prune pin predates archive verification. Until the updated workflows are deployed, review the ledger separately before cleanup.
+The publisher records the exact package and signed index entry as `unverified`
+until an archive check matches it to a release. Refresh the ledger after a
+release batch to make newly published packages available to `recover.py`.
+Review and commit both generated files together.
 
-When upgrading the shared publisher and prune action, pin the reviewed release
-commit in both workflows. Set `APT_SOURCE_REPOSITORY` to `MiguelRodo/pj` in
-the pj import job. Supply `APT_SOURCE_COMMIT` only if resolved from the upstream
-version tag. Configure the prune action's `archive_repositories` with one
-mapping per line.
+The pj importer checks the released asset digest, package name, version and
+architecture before signing. It sets `APT_SOURCE_REPOSITORY` to `MiguelRodo/pj`.
+Keep the shared publisher checkout and prune action on the same reviewed
+commit. Keep signing enabled for both jobs. Set `APT_SIGNING_KEY_PASSPHRASE`
+for a protected signing key.
+
+Weekly cleanup checks the full history of each selected path and downloads
+the corresponding release asset before rewriting history. A missing asset,
+different bytes or a lookup failure stops cleanup. A concurrent push
+invalidates the lease. In that case, rerun from the updated branch.
+Protect deliberate APT pins with the action's `keep` input using
+`package=version`. The prune workflow uses these `archive_repositories` mappings.
 
 ```text
 pj=MiguelRodo/pj

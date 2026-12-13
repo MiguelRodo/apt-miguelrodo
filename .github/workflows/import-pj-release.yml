@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: MiguelRodo/actions
-          ref: 509750b862eeec82bd7596b81bca13b2bdfbcc3a
+          ref: c84c08fd2f70b83f1785ff2be43bee4e4627da9f # v4.0.0
           path: _release-actions
           persist-credentials: false
 
@@ -39,17 +39,31 @@ jobs:
         id: package
         env:
           REQUESTED_VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
-          version="${REQUESTED_VERSION:-}"
-          if [ -z "$version" ]; then
-            version="$(curl -fsSL https://api.github.com/repos/MiguelRodo/pj/releases/latest | jq -r .tag_name)"
+          set -euo pipefail
+          endpoint=latest
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            [[ $REQUESTED_VERSION =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            endpoint="tags/v${REQUESTED_VERSION#v}"
           fi
-          version="${version#v}"
-          mkdir -p dist
-          curl -fL \
-            "https://github.com/MiguelRodo/pj/releases/download/v${version}/pj_${version}_all.deb" \
-            -o "dist/pj_${version}_all.deb"
+          release=$(gh api "repos/MiguelRodo/pj/releases/$endpoint")
+          tag=$(jq -er 'select(.draft == false and .prerelease == false) | .tag_name' <<<"$release")
+          [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ $endpoint == latest || $endpoint == "tags/$tag" ]]
+          version=${tag#v}
           file="pj_${version}_all.deb"
+          digest=$(jq -er --arg file "$file" '
+            [.assets[] | select(.name == $file and .state == "uploaded")]
+            | select(length == 1) | .[0].digest' <<<"$release")
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          mkdir -p dist
+          curl -fsSL --retry 3 "https://github.com/MiguelRodo/pj/releases/download/$tag/$file" -o "dist/$file"
+          printf '%s  %s\n' "${digest#sha256:}" "dist/$file" | sha256sum --check --strict
+          [[ $(dpkg-deb -f "dist/$file" Package) == pj ]]
+          [[ $(dpkg-deb -f "dist/$file" Version) == "$version" ]]
+          [[ $(dpkg-deb -f "dist/$file" Architecture) == all ]]
           if cmp -s "dist/$file" "pool/main/p/$file" &&
              grep -Fxq "Filename: pool/main/p/$file" dists/stable/main/binary-all/Packages; then
             echo "pj $version is already published."
@@ -66,6 +80,7 @@ jobs:
       - name: Publish package into this APT repository
         if: steps.package.outputs.unchanged != 'true'
         env:
+          APT_SOURCE_REPOSITORY: MiguelRodo/pj
           APT_REPO_INPUT: MiguelRodo/apt-miguelrodo
           APT_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN_INPUT: ${{ secrets.GITHUB_TOKEN }}
