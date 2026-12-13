@@ -22,7 +22,7 @@ def has_evidence(row):
 
 
 def recover(records, filename, fetch=download):
-    if not re.fullmatch(r"[a-z0-9+._-]+\.deb", filename):
+    if not re.fullmatch(r"[a-zA-Z0-9+._:%~-]+\.deb", filename):
         raise ValueError("Specify a package filename without a path")
     matches = [r for r in records if r["filename"] == filename]
     published = {r["sha256"] for r in matches if has_evidence(r)}

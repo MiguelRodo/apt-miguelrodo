@@ -102,9 +102,9 @@ class ArchiveTest(unittest.TestCase):
             row["apt_evidence"] = evidence
             with self.assertRaises(ValueError):
                 recover(rows, self.filename, self.fail)
-        self.filename = "pj_0.1.6+1_all.deb"
+        self.filename = "pj_0.1.6+1A~2_all.deb"
         row.update(filename=self.filename, apt_evidence="pool/main/p/" + self.filename,
-                   asset_url="https://github.com/MiguelRodo/pj/releases/download/v0.1.6/pj_0.1.6%2B1_all.deb")
+                   asset_url="https://github.com/MiguelRodo/pj/releases/download/v0.1.6/pj_0.1.6%2B1A~2_all.deb")
         self.assert_retrievable(rows)
 
     def test_recover_after_cleanup(self):
