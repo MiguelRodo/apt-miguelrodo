@@ -2953,6 +2953,20 @@
       "status": "unverified",
       "tag": "v0.7.0",
       "version": "0.7.0"
+    },
+    {
+      "apt_evidence": "pool/main/p/pj_0.2.0_all.deb",
+      "architecture": "all",
+      "asset_url": "https://github.com/MiguelRodo/pj/releases/download/v0.2.0/pj_0.2.0_all.deb",
+      "filename": "pj_0.2.0_all.deb",
+      "package": "pj",
+      "repository": "MiguelRodo/pj",
+      "sha256": "c0a2b8e44782b1a861c790cd2af2aa88790ba10b303d4d3283f10a52d8cc0b86",
+      "size": 20240,
+      "source_commit": null,
+      "status": "unverified",
+      "tag": "v0.2.0",
+      "version": "0.2.0"
     }
   ],
   "schema": 1
