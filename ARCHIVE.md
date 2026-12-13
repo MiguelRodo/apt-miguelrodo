@@ -9,6 +9,8 @@ recorded digest and check the package metadata before installing.
 
 | File | Bytes | SHA-256 | Status | APT evidence |
 | --- | ---: | --- | --- | --- |
+| [projects_0.7.0_arm64.deb](https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_arm64.deb) | 2820606 | <code>9d1c67e658455136f0fbc1d6295415a00d835467c2920e3e5044cbf99c18cea2</code> | unverified | pool/main/p/projects_0.7.0_arm64.deb |
+| [projects_0.7.0_amd64.deb](https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_amd64.deb) | 3120926 | <code>cbc0542ec24a16a3de2b79050de37345f0df49a08404dba8ae8966c2b758d524</code> | unverified | pool/main/p/projects_0.7.0_amd64.deb |
 | [repos_1.0.1_all.deb](https://github.com/MiguelRodo/repos/releases/download/v1.0.1/repos_1.0.1_all.deb) | 28882 | <code>9b3b7f5d1b98625d3cffaf7e204d14856d51a0a88da6c5ecd14e76ff48f237f1</code> | release-only | — |
 | [repos_1.0.2_all.deb](https://github.com/MiguelRodo/repos/releases/download/v1.0.2/repos_1.0.2_all.deb) | 29032 | <code>7424741a1e3ed2be996278d5a812c8ddf6bebc67812742cdbf48e32859545925</code> | release-only | — |
 | [repos_1.0.4_all.deb](https://github.com/MiguelRodo/repos/releases/download/v1.0.4/repos_1.0.4_all.deb) | 29034 | <code>679b518b7d5fcc947f08c33ce1a69f3a383679f2cf69dd5b63da7b3752e92e2e</code> | release-only | — |

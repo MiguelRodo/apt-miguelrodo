@@ -2925,6 +2925,34 @@
       "status": "release-only",
       "tag": "v1.0.1",
       "version": "1.0.1"
+    },
+    {
+      "apt_evidence": "pool/main/p/projects_0.7.0_amd64.deb",
+      "architecture": "amd64",
+      "asset_url": "https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_amd64.deb",
+      "filename": "projects_0.7.0_amd64.deb",
+      "package": "projects",
+      "repository": "MiguelRodo/github-projects-skill",
+      "sha256": "cbc0542ec24a16a3de2b79050de37345f0df49a08404dba8ae8966c2b758d524",
+      "size": 3120926,
+      "source_commit": "b5ed5df1951e697363a8f40ec0886f3b606d62a9",
+      "status": "unverified",
+      "tag": "v0.7.0",
+      "version": "0.7.0"
+    },
+    {
+      "apt_evidence": "pool/main/p/projects_0.7.0_arm64.deb",
+      "architecture": "arm64",
+      "asset_url": "https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_arm64.deb",
+      "filename": "projects_0.7.0_arm64.deb",
+      "package": "projects",
+      "repository": "MiguelRodo/github-projects-skill",
+      "sha256": "9d1c67e658455136f0fbc1d6295415a00d835467c2920e3e5044cbf99c18cea2",
+      "size": 2820606,
+      "source_commit": "b5ed5df1951e697363a8f40ec0886f3b606d62a9",
+      "status": "unverified",
+      "tag": "v0.7.0",
+      "version": "0.7.0"
     }
   ],
   "schema": 1
