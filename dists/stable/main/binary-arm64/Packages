@@ -101,6 +101,22 @@ Homepage: https://github.com/MiguelRodo/repos
 Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
 
 Package: repos
+Version: 2.11.0
+Architecture: arm64
+Maintainer: Miguel Rodo
+Installed-Size: 6784
+Depends: git
+Recommends: gh
+Filename: pool/main/r/repos_2.11.0_arm64.deb
+Size: 2895760
+MD5sum: e65049b32f52b9d11694417448a5f902
+SHA1: 52bb3992a8da52ad4ece553f6c27e9bce1f87334
+SHA256: 3ce403e0f21de2454cfcb03262cad6f6de5ddf66e2c53ad936e92efc6a443c33
+Priority: optional
+Homepage: https://github.com/MiguelRodo/repos
+Description: Cross-platform CLI for managing multiple related Git repositories as a unified workspace
+
+Package: repos
 Version: 2.7.2
 Architecture: arm64
 Maintainer: Miguel Rodo

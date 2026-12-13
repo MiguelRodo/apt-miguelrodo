@@ -2967,6 +2967,34 @@
       "status": "unverified",
       "tag": "v0.2.0",
       "version": "0.2.0"
+    },
+    {
+      "apt_evidence": "pool/main/r/repos_2.11.0_amd64.deb",
+      "architecture": "amd64",
+      "asset_url": "https://github.com/MiguelRodo/repos/releases/download/v2.11.0/repos_2.11.0_amd64.deb",
+      "filename": "repos_2.11.0_amd64.deb",
+      "package": "repos",
+      "repository": "MiguelRodo/repos",
+      "sha256": "f053eb702d6d8047835fc7bbff0d5401ded597ac42fe306b45369df3f375f9ce",
+      "size": 3228478,
+      "source_commit": "b350e83b6a6f9b184a3606b042b0d60487a15ce4",
+      "status": "unverified",
+      "tag": "v2.11.0",
+      "version": "2.11.0"
+    },
+    {
+      "apt_evidence": "pool/main/r/repos_2.11.0_arm64.deb",
+      "architecture": "arm64",
+      "asset_url": "https://github.com/MiguelRodo/repos/releases/download/v2.11.0/repos_2.11.0_arm64.deb",
+      "filename": "repos_2.11.0_arm64.deb",
+      "package": "repos",
+      "repository": "MiguelRodo/repos",
+      "sha256": "3ce403e0f21de2454cfcb03262cad6f6de5ddf66e2c53ad936e92efc6a443c33",
+      "size": 2895760,
+      "source_commit": "b350e83b6a6f9b184a3606b042b0d60487a15ce4",
+      "status": "unverified",
+      "tag": "v2.11.0",
+      "version": "2.11.0"
     }
   ],
   "schema": 1
