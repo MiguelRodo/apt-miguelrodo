@@ -10,6 +10,63 @@ GitHub Pages serves the root of `main`. The weekly cleanup keeps the newest patc
 
 Cleanup removes superseded packages from Git history, regenerates signed indexes and force-pushes `main`. Fetch a fresh copy before publishing. Avoid running releases during cleanup, scheduled for Sunday at 03:00 UTC. The hourly pj import skips packages already present with identical bytes and an index entry.
 
+## Recover a historical package
+
+Use [ARCHIVE.md](ARCHIVE.md) to find the original filename. From a trusted
+checkout of this repository, run the following in an empty directory.
+Replace the script path and architecture as needed.
+
+```bash
+python3 /path/to/apt-miguelrodo/scripts/recover.py setupmjr_0.17.0_amd64.deb
+dpkg-deb -f setupmjr_0.17.0_amd64.deb Package Version Architecture
+```
+
+This downloads a verified publication into the current directory, checks its
+size and SHA-256 against the committed ledger, and refuses to replace existing
+files. It does not change the system. If you decide to install that older
+version, review the proposed dependency changes before accepting
+`sudo apt install ./setupmjr_0.17.0_amd64.deb`. To return to the normal APT
+upgrade path, run `sudo apt update` and `sudo apt install --only-upgrade setupmjr`.
+
+### What the archive proves
+
+[archive.json](archive.json) is an append-only ledger of observations.
+Historical evidence records the Git commit and Packages index where a package
+appeared. Cleanup can rewrite those commits, so keep the ledger through cleanup.
+The initial backfill examined the flat and per-architecture indexes through
+`d108ea664af51a2bf41db76de95c29a5fb62eeb9`. It matched 190 publications by
+filename, architecture, size and SHA-256 against GitHub Release asset metadata.
+Another 19 release assets lacked surviving APT evidence. Absence of evidence
+cannot establish whether a package ever appeared in APT.
+
+The ledger trusts the reviewed Git history and GitHub's release metadata at
+observation time. The source commit identifies the version tag's target at that
+time. It does not attest to a build. Older releases can be mutable and the
+archive does not store a second copy of the bytes. A changed or missing asset
+can prevent recovery. A release-only observation is insufficient for recovery.
+
+### Refreshing the ledger
+
+Run `python3 scripts/backfill.py` in a full checkout with authenticated GitHub
+CLI access to the four upstream repositories. Review both generated files and
+run `python3 -B -m unittest discover -s scripts`. The script appends observations
+for new releases, missing assets, digest conflicts or newly established APT
+evidence. Review any gap before cleanup. Repeated scans preserve existing
+records, including evidence from earlier Git history.
+
+When upgrading the shared publisher and prune action, pin the reviewed release
+commit in both workflows. Set `APT_SOURCE_REPOSITORY` to `MiguelRodo/pj` in
+the pj import job. Supply `APT_SOURCE_COMMIT` only if resolved from the upstream
+version tag. Configure the prune action's `archive_repositories` with one
+mapping per line.
+
+```text
+pj=MiguelRodo/pj
+projects=MiguelRodo/github-projects-skill
+repos=MiguelRodo/repos
+setupmjr=MiguelRodo/setupmjr
+```
+
 ## Add the repository
 
 ```bash
