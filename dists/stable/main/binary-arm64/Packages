@@ -13,6 +13,21 @@ Priority: optional
 Homepage: https://github.com/MiguelRodo/pj
 Description: Local operator launcher and managed-project maintenance tooling
 
+Package: pj
+Version: 0.2.0
+Architecture: all
+Maintainer: Miguel Rodo
+Installed-Size: 67
+Depends: bash, git
+Filename: pool/main/p/pj_0.2.0_all.deb
+Size: 20240
+MD5sum: 4dae03d9c7faece706a182da4f8bb7aa
+SHA1: 45454ec0b515742d68ddec02495614de68aa94af
+SHA256: c0a2b8e44782b1a861c790cd2af2aa88790ba10b303d4d3283f10a52d8cc0b86
+Priority: optional
+Homepage: https://github.com/MiguelRodo/pj
+Description: Local operator launcher and managed-project maintenance tooling
+
 Package: projects
 Version: 0.6.0
 Architecture: arm64

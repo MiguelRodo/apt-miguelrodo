@@ -9,6 +9,7 @@ recorded digest and check the package metadata before installing.
 
 | File | Bytes | SHA-256 | Status | APT evidence |
 | --- | ---: | --- | --- | --- |
+| [pj_0.2.0_all.deb](https://github.com/MiguelRodo/pj/releases/download/v0.2.0/pj_0.2.0_all.deb) | 20240 | <code>c0a2b8e44782b1a861c790cd2af2aa88790ba10b303d4d3283f10a52d8cc0b86</code> | unverified | pool/main/p/pj_0.2.0_all.deb |
 | [projects_0.7.0_arm64.deb](https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_arm64.deb) | 2820606 | <code>9d1c67e658455136f0fbc1d6295415a00d835467c2920e3e5044cbf99c18cea2</code> | unverified | pool/main/p/projects_0.7.0_arm64.deb |
 | [projects_0.7.0_amd64.deb](https://github.com/MiguelRodo/github-projects-skill/releases/download/v0.7.0/projects_0.7.0_amd64.deb) | 3120926 | <code>cbc0542ec24a16a3de2b79050de37345f0df49a08404dba8ae8966c2b758d524</code> | unverified | pool/main/p/projects_0.7.0_amd64.deb |
 | [repos_1.0.1_all.deb](https://github.com/MiguelRodo/repos/releases/download/v1.0.1/repos_1.0.1_all.deb) | 28882 | <code>9b3b7f5d1b98625d3cffaf7e204d14856d51a0a88da6c5ecd14e76ff48f237f1</code> | release-only | — |
