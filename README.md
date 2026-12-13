@@ -67,6 +67,36 @@ repos=MiguelRodo/repos
 setupmjr=MiguelRodo/setupmjr
 ```
 
+## Choosing an installation method
+
+Keep the signed repository for shared Linux machines and existing installations.
+It handles dependencies and system-wide upgrades. Standalone releases serve
+non-root accounts and HPC users. For research containers use a reviewed
+feature version with committed per-architecture hashes. Never update tools
+as a startup side effect.
+
+The repository still has users of the legacy Dev Container feature. Continuing
+here means maintaining signing, cleanup and the ledger. Reconsider hosting
+after the new installers have shipped and those users have migrated. A hosting
+change would not remove the need for trustworthy historical digests.
+
+### Moving a machine between channels
+
+1. Check `type -a setupmjr repos pj projects` and record installed versions
+   with `dpkg-query -W setupmjr repos pj projects`. Keep configuration and
+   a verified copy of each package needed for rollback.
+2. To stay on APT, use the normal system upgrade process. No migration is required.
+   To switch, have the administrator simulate removal with `apt-get -s remove PACKAGE`.
+   Check dependants first, especially setupmjr's dependency on repos. If another
+   user needs the package or removal is unsafe, keep APT.
+3. Remove only the selected package through APT without purging configuration.
+   Confirm no other copy is on PATH. Follow the tool's release installer instructions
+   as your ordinary user. Verify the version and location before resuming work.
+4. To revert, remove the standalone copy with its installer or remove only its
+   verified user-local files. Have the administrator install the original version
+   through APT or use `apt-get install ./FILE.deb` with a verified recovered file.
+   Restore dependencies first. Confirm the command resolves to the managed copy.
+
 ## Add the repository
 
 ```bash
