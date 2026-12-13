@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 from render_archive import render
+from recover import has_evidence
 
 REPOS = {
     "pj": "MiguelRodo/pj",
@@ -78,12 +79,13 @@ def append(records, snapshots, fetch=releases):
                 if not name.endswith(".deb") or asset["state"] != "uploaded":
                     continue
                 version = release["tag_name"][1:]
-                match = re.fullmatch(re.escape(f"{package}_{version}_") + r"([a-z0-9-]+)\.deb", name)
+                match = re.fullmatch(re.escape(f"{package}_{version}") +
+                                     r"((?:[+-][a-zA-Z0-9.+~-]+)?)_([a-z0-9-]+)\.deb", name)
                 digest = asset.get("digest") or ""
                 if not match or name in assets or not re.fullmatch("sha256:[a-f0-9]{64}", digest):
                     raise ValueError(f"Check asset name, uniqueness and SHA-256 for {repo}/{name}")
                 assets[name] = dict(
-                    package=package, version=version, architecture=match[1], filename=name,
+                    package=package, version=version + match[1], architecture=match[2], filename=name,
                     size=asset["size"], sha256=digest[7:], repository=repo,
                     tag=release["tag_name"], asset_url=asset["browser_download_url"],
                     source_commit=release["source_commit"], apt_evidence=None,
@@ -91,10 +93,14 @@ def append(records, snapshots, fetch=releases):
                 )
 
     seen = {(r["filename"], r["sha256"]): r for r in records}
+    # Recheck recorded publications even when cleanup has removed the index.
+    known = {(r["filename"], r["sha256"]): r for r in records if has_evidence(r)}
+    for row in publications(snapshots):
+        known.setdefault((row["filename"], row["sha256"]), row)
     matched = set()
-    for record in publications(snapshots):
+    for key, prior in known.items():
+        record = prior.copy()
         name = record["filename"]
-        key = name, record["sha256"]
         asset = assets.get(name)
         if not asset:
             record.update(status="missing", source_commit=None, asset_url=None)
@@ -106,7 +112,7 @@ def append(records, snapshots, fetch=releases):
             matched.add(name)
         else:
             record.update(status="conflict", source_commit=None, asset_url=None)
-        if key in seen and seen[key]["status"] == record["status"]:
+        if key in seen and seen[key]["status"] == record["status"] and has_evidence(seen[key]):
             continue
         seen[key] = record
         records.append(record)

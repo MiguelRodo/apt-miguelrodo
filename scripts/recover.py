@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import quote
 
 
 def download(url, path):
@@ -15,15 +16,23 @@ def download(url, path):
                     "-o", str(path), url], check=True)
 
 
+def has_evidence(row):
+    evidence = row.get("apt_evidence")
+    return isinstance(evidence, str) and bool(evidence.strip())
+
+
 def recover(records, filename, fetch=download):
     if not re.fullmatch(r"[a-z0-9+._-]+\.deb", filename):
         raise ValueError("Specify a package filename without a path")
     matches = [r for r in records if r["filename"] == filename]
-    if not matches or matches[-1]["status"] != "verified" or len({r["sha256"] for r in matches}) > 1:
+    published = {r["sha256"] for r in matches if has_evidence(r)}
+    if (not matches or matches[-1]["status"] != "verified"
+            or not has_evidence(matches[-1]) or len(published) != 1):
         raise ValueError("No unambiguous, verified publication")
     record = matches[-1]
     url = record["asset_url"]
-    if url != f"https://github.com/{record['repository']}/releases/download/{record['tag']}/{filename}":
+    tag = quote(record["tag"], safe="")
+    if url != f"https://github.com/{record['repository']}/releases/download/{tag}/{quote(filename)}":
         raise ValueError("Unexpected release URL")
     with tempfile.TemporaryDirectory() as temp:
         package = Path(temp) / filename

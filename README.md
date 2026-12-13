@@ -77,7 +77,11 @@ CLI access to the four upstream repositories. Review both generated files and
 run `python3 -B -m unittest discover -s scripts`. The script appends observations
 for new releases, missing assets, digest conflicts or newly established APT
 evidence. Review any gap before cleanup. Repeated scans preserve existing
-records, including evidence from earlier Git history.
+records, including evidence from earlier Git history. Refresh also checks
+publications whose indexes no longer survive. An upstream deletion or digest
+change blocks recovery until the original bytes are verified again. A
+release-only checksum cannot establish APT publication. Competing published
+checksums for the same filename block automatic recovery even after refresh.
 
 The current v3.0.0 prune pin predates archive verification. Until the updated workflows are deployed, review the ledger separately before cleanup.
 
