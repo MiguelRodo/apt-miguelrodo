@@ -1,0 +1,32 @@
+name: Check Debian archive
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -B -m unittest discover -s scripts
+      - name: Check the generated archive and preserve previous records
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --depth=1 origin "$BASE"
+          python3 -B - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          from render_archive import render
+          ledger = json.loads(Path("archive.json").read_text())
+          records = ledger["records"]
+          if ledger["schema"] != 1 or Path("ARCHIVE.md").read_text() != render(records):
+              sys.exit("Regenerate ARCHIVE.md from archive.json")
+          base = [ "git", "ls-tree", "--name-only", "FETCH_HEAD", "--", "archive.json" ]
+          if subprocess.check_output(base):
+              old = json.loads(subprocess.check_output(["git", "show", "FETCH_HEAD:archive.json"]))["records"]
+              if records[:len(old)] != old:
+                  sys.exit("Append observations without replacing existing records")
+          PY
