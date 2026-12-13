@@ -4,6 +4,31 @@ Personal APT repository hosted on GitHub Pages, providing signed Debian packages
 
 The repository uses a Debian-style multi-architecture layout (`pool/` + `dists/`) so `Architecture: all` packages and architecture-specific packages such as `amd64` and `arm64` can coexist in one source.
 
+[Add the repository](#add-the-repository) · [Upgrade installed tools](#upgrade-installed-tools) · [Recover a package](#recover-a-historical-package) · [Switch installation methods](#moving-a-machine-between-channels)
+
+## Upgrade installed tools
+
+Keep using APT for system-wide installations of `setupmjr`, `repos`, `pj` and
+`projects`. For example, to update an existing installation of `repos`, run
+the following as an administrator.
+
+```bash
+sudo apt-get update
+sudo apt-get install --only-upgrade repos
+```
+
+Use the package name you installed. A specific older package may have left
+the live index. Consult the [historical package ledger](https://github.com/MiguelRodo/apt-miguelrodo/blob/main/ARCHIVE.md)
+before attempting a downgrade. No migration is required to stay on APT.
+
+On an HPC account or another machine without administrator access, see the
+[standalone release guides](#available-packages) in the upstream repositories.
+Use `TOOL self-update --check` for a read-only preview only on releases
+that include that command. A standalone update keeps one previous binary for
+`TOOL self-update --rollback`. Keep an independent backup before switching
+to an older release without that command. The new installers refuse to hide
+another copy on PATH. Check ownership before [changing channels](#moving-a-machine-between-channels).
+
 ## Hosting and retention
 
 GitHub Pages serves the root of `main`. The weekly cleanup keeps the newest patch of each minor version for each package and architecture. For example, 0.12.6 and 0.13.0 can coexist. When 0.13.1 arrives, it replaces 0.13.0 at the next cleanup.
@@ -12,7 +37,7 @@ Cleanup removes superseded packages from Git history, regenerates signed indexes
 
 ## Recover a historical package
 
-Use [ARCHIVE.md](ARCHIVE.md) to find the original filename. From a trusted
+Use [ARCHIVE.md](https://github.com/MiguelRodo/apt-miguelrodo/blob/main/ARCHIVE.md) to find the original filename. You need Python 3, curl and dpkg-deb. From a trusted
 checkout of this repository, run the following in an empty directory.
 Replace the script path and architecture as needed.
 
@@ -53,6 +78,8 @@ run `python3 -B -m unittest discover -s scripts`. The script appends observation
 for new releases, missing assets, digest conflicts or newly established APT
 evidence. Review any gap before cleanup. Repeated scans preserve existing
 records, including evidence from earlier Git history.
+
+The current v3.0.0 prune pin predates archive verification. Until the updated workflows are deployed, review the ledger separately before cleanup.
 
 When upgrading the shared publisher and prune action, pin the reviewed release
 commit in both workflows. Set `APT_SOURCE_REPOSITORY` to `MiguelRodo/pj` in
@@ -160,7 +187,7 @@ Source: [MiguelRodo/setupmjr](https://github.com/MiguelRodo/setupmjr)
 sudo apt-get install -y setupmjr
 ```
 
-`setupmjr project --pj` installs or refreshes `pj` from its floating `v0` release line.
+If APT manages `pj`, use `sudo apt-get install --only-upgrade pj` after refreshing package lists.
 
 ### `projects` — Deterministic GitHub Project administration CLI
 
