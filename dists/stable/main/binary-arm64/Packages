@@ -29,6 +29,22 @@ Priority: optional
 Homepage: https://github.com/MiguelRodo/github-projects-skill
 Description: Deterministic CLI backend for GitHub issue and Project administration
 
+Package: projects
+Version: 0.7.0
+Architecture: arm64
+Maintainer: MiguelRodo <23501332+MiguelRodo@users.noreply.github.com>
+Installed-Size: 6720
+Recommends: gh
+Filename: pool/main/p/projects_0.7.0_arm64.deb
+Size: 2820606
+MD5sum: 027b7da46aaf0332c2ec017f2882eacd
+SHA1: 3b3f254075f80728d237818352b96c06c6543092
+SHA256: 9d1c67e658455136f0fbc1d6295415a00d835467c2920e3e5044cbf99c18cea2
+Section: utils
+Priority: optional
+Homepage: https://github.com/MiguelRodo/github-projects-skill
+Description: Deterministic CLI backend for GitHub issue and Project administration
+
 Package: repos
 Version: 1.3.10
 Architecture: all
