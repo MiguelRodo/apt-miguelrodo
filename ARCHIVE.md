@@ -9,6 +9,8 @@ recorded digest and check the package metadata before installing.
 
 | File | Bytes | SHA-256 | Status | APT evidence |
 | --- | ---: | --- | --- | --- |
+| [setupmjr_0.20.0_arm64.deb](https://github.com/MiguelRodo/setupmjr/releases/download/v0.20.0/setupmjr_0.20.0_arm64.deb) | 3215740 | <code>9988dff1237044cf5709d342b5335294d5e39e1a8d35e1565a702fb352fe8a6e</code> | unverified | pool/main/s/setupmjr_0.20.0_arm64.deb |
+| [setupmjr_0.20.0_amd64.deb](https://github.com/MiguelRodo/setupmjr/releases/download/v0.20.0/setupmjr_0.20.0_amd64.deb) | 3582946 | <code>a43529b3c7891e010057f873a808fa300e148df3fe32a87a6e4d96762cd436fc</code> | unverified | pool/main/s/setupmjr_0.20.0_amd64.deb |
 | [setupmjr_0.19.0_arm64.deb](https://github.com/MiguelRodo/setupmjr/releases/download/v0.19.0/setupmjr_0.19.0_arm64.deb) | 3212808 | <code>b90ecc8e60879f70544bbfbb9c794a0d3ee01634b2b858bddab47b0df762b1d2</code> | verified | pool/main/s/setupmjr_0.19.0_arm64.deb |
 | [setupmjr_0.19.0_amd64.deb](https://github.com/MiguelRodo/setupmjr/releases/download/v0.19.0/setupmjr_0.19.0_amd64.deb) | 3580588 | <code>dfd024aea8ed4813816f5fa17788344ee66bdf4cc1645fbc71b87df88c0d469c</code> | verified | pool/main/s/setupmjr_0.19.0_amd64.deb |
 | [repos_2.11.0_arm64.deb](https://github.com/MiguelRodo/repos/releases/download/v2.11.0/repos_2.11.0_arm64.deb) | 2895760 | <code>3ce403e0f21de2454cfcb03262cad6f6de5ddf66e2c53ad936e92efc6a443c33</code> | verified | pool/main/r/repos_2.11.0_arm64.deb |
