@@ -3177,6 +3177,34 @@
       "status": "unverified",
       "tag": "v0.20.1",
       "version": "0.20.1"
+    },
+    {
+      "apt_evidence": "pool/main/s/setupmjr_0.20.0_amd64.deb",
+      "architecture": "amd64",
+      "asset_url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.20.0/setupmjr_0.20.0_amd64.deb",
+      "filename": "setupmjr_0.20.0_amd64.deb",
+      "package": "setupmjr",
+      "repository": "MiguelRodo/setupmjr",
+      "sha256": "a43529b3c7891e010057f873a808fa300e148df3fe32a87a6e4d96762cd436fc",
+      "size": 3582946,
+      "source_commit": "ac805190fe9a5a8e93fde8bcf68c82e9329aa4d7",
+      "status": "verified",
+      "tag": "v0.20.0",
+      "version": "0.20.0"
+    },
+    {
+      "apt_evidence": "pool/main/s/setupmjr_0.20.0_arm64.deb",
+      "architecture": "arm64",
+      "asset_url": "https://github.com/MiguelRodo/setupmjr/releases/download/v0.20.0/setupmjr_0.20.0_arm64.deb",
+      "filename": "setupmjr_0.20.0_arm64.deb",
+      "package": "setupmjr",
+      "repository": "MiguelRodo/setupmjr",
+      "sha256": "9988dff1237044cf5709d342b5335294d5e39e1a8d35e1565a702fb352fe8a6e",
+      "size": 3215740,
+      "source_commit": "ac805190fe9a5a8e93fde8bcf68c82e9329aa4d7",
+      "status": "verified",
+      "tag": "v0.20.0",
+      "version": "0.20.0"
     }
   ],
   "schema": 1
